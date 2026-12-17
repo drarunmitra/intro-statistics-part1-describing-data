@@ -1,5 +1,6 @@
 ---
-title: "Introductory Statistics for Health Sciences"
+title: "Introductory Statistics for Health Sciences, Part 1"
+subtitle: "Describing data and distributions"
 author: "Dr. Arun Mitra Peddireddy"
 institute: "Department of Community & Family Medicine, AIIMS Bibinagar"
 date: today
@@ -15,64 +16,31 @@ format:
 
 ![](images/meme_statistics.jpg){fig-alt="Reaction meme: a woman with the caption 'Statistics?! Ain't nobody got time for that'." fig-align="center" height="480"}
 
-## Goal for today
+## What you will be able to do {.smaller}
 
-:::: {.columns}
+By the end of this session you can:
 
-::: {.column width="33%"}
-**Basic concepts**
+1. Classify variables by type and level of measurement
+2. Summarise data with the right numbers and the right chart
+3. Explain why the mean and SD, or the median and IQR, fit different data
+4. Explain sampling variation, the standard error and the central limit theorem
+5. Name the main distributions and read a 95% confidence interval
 
-- What is statistics?
-- Why is it important in health sciences?
-- Types of data and levels of measurement
-:::
+## Roadmap
 
-::: {.column width="33%"}
-**Descriptive statistics**
+1. Data and variables
+2. Describing data: centre, spread, shape and charts
+3. From sample to population: probability, standard error, distributions and confidence intervals
 
-- Measures of central tendency
-- Measures of dispersion
-- Visual representation of data
-:::
+[Part 2 covers hypothesis tests, choosing the right test, and reading results in journal articles.]{.important}
 
-::: {.column width="33%"}
-**Inferential statistics**
+## A short history
 
-- Basic probability and distributions
-- Hypothesis testing in medical research
-:::
-
-::::
-
-## Suggested order of study
-
-:::: {.columns}
-
-::: {.column width="25%"}
-![](images/book_cover.png){fig-alt="Cover of Introductory Biostatistics for the Health Sciences by Chernick and Friis." fig-align="center" height="400"}
-:::
-
-::: {.column width="75%"}
-![](images/course_order.png){fig-alt="Suggested chapter orders for teaching Introductory Biostatistics for the Health Sciences." fig-align="center" height="400"}
-:::
-
-::::
-
-Source: Chernick MR, Friis RH. *Introductory Biostatistics for the Health Sciences*.
-
-## History of biostatistics
-
-:::: {.columns}
-
-::: {.column width="45%"}
-![](images/history_paper.png){fig-alt="First page of a paper titled History of biostatistics." fig-align="center" height="520"}
-:::
-
-::: {.column width="55%"}
-![](images/golden_age.png){fig-alt="Timeline titled The Golden Age of Biostatistics, 1900 to 1950, listing tests and concepts with their authors." fig-align="center" height="520"}
-:::
-
-::::
+- 1900: Pearson, chi-square test
+- 1908: Gosset ('Student'), t-distribution
+- 1920s: Fisher, variance, ANOVA, p-values and significance testing
+- 1928 to 1933: Neyman and Pearson, type I and type II errors, power
+- 1947: Fisher, 'Statistical tables'
 
 ## What is statistics?
 
@@ -111,7 +79,7 @@ In modern medicine, statistical literacy is as crucial as clinical skills.
 - Qualitative vs quantitative
 - Dataset and variables
 - Independent vs dependent variables
-- Sources of data in the health sector
+- Sources of data in the health sector: registries, surveys, hospital records, HMIS, trials
 :::
 
 ::: {.column width="50%"}
@@ -123,6 +91,18 @@ In modern medicine, statistical literacy is as crucial as clinical skills.
 ## Qualitative and quantitative data
 
 ![](images/types_of_data.png){fig-alt="Tree diagram. Types of data splits into qualitative data (nominal, ordinal) and quantitative data (discrete, continuous)." fig-align="center"}
+
+## Continuous and discrete
+
+![](images/horst/continuous_discrete.jpg){fig-alt="Two cartoon characters. A chick says continuous data can take infinite values in a range: 3.1 inches tall, 34.16 grams. An octopus says discrete data exist only at limited values, often counts: 8 legs and 4 spots." fig-align="center" height="470"}
+
+<small>Artwork by @allison_horst (CC BY 4.0)</small>
+
+## Nominal, ordinal and binary
+
+![](images/horst/nominal_ordinal_binary.jpg){fig-alt="Three groups of cartoon animals. Nominal: unordered descriptions such as turtle, snail, butterfly. Ordinal: ordered descriptions such as unhappy, OK, awesome bees. Binary: only two mutually exclusive outcomes such as extinct or not extinct." fig-align="center" height="470"}
+
+<small>Artwork by @allison_horst (CC BY 4.0)</small>
 
 ## Levels of measurement
 
@@ -137,6 +117,39 @@ In modern medicine, statistical literacy is as crucial as clinical skills.
 
 ::: {.column width="65%"}
 ![](images/levels_of_measurement.png){fig-alt="Staircase from nominal (named variables) to ordinal (named and ordered) to interval (named, ordered, proportionate intervals) to ratio (all of these plus an absolute zero)." fig-align="center"}
+:::
+
+::::
+
+## Health examples of each type {.smaller}
+
+| Variable | Type | Level |
+|---|---|---|
+| Blood group (A, B, AB, O) | Categorical | Nominal |
+| Died during follow-up (yes/no) | Categorical, binary | Nominal |
+| Pain score (none, mild, moderate, severe) | Categorical | Ordinal |
+| Number of antenatal visits | Numerical, discrete | Ratio |
+| Body temperature in °C | Numerical, continuous | Interval (no true zero) |
+| Haemoglobin (g/dL), weight (kg) | Numerical, continuous | Ratio |
+
+::: {.callout-tip appearance="simple"}
+The type of the outcome variable is the first thing that decides which test you use.
+:::
+
+## Exposure, outcome and confounder
+
+:::: {.columns}
+
+::: {.column width="50%"}
+- [Exposure (independent variable, predictor):]{.important} what we think may cause a change
+- [Outcome (dependent variable):]{.important} what we measure to see the change
+- [Confounder:]{.important} linked to both exposure and outcome, and not on the causal path
+:::
+
+::: {.column width="50%"}
+::: {.callout-note appearance="simple"}
+**Example.** Exposure: bidi smoking. Outcome: cancer. Possible confounders: age, sex, alcohol.
+:::
 :::
 
 ::::
@@ -162,9 +175,6 @@ In modern medicine, statistical literacy is as crucial as clinical skills.
 
 ## The mean
 
-:::: {.columns}
-
-::: {.column width="50%"}
 - Also known as the arithmetic average
 - Sum of all values divided by the number of values
 
@@ -175,13 +185,6 @@ In modern medicine, statistical literacy is as crucial as clinical skills.
 ::: {.callout-warning appearance="simple"}
 **Cons:** sensitive to extreme values (outliers)
 :::
-:::
-
-::: {.column width="50%"}
-![](images/means_plot.png){fig-alt="Line plot comparing different types of mean (maximum, arithmetic, geometric, harmonic, minimum) for the values 1 and x." fig-align="center"}
-:::
-
-::::
 
 ## The median
 
@@ -228,6 +231,27 @@ In modern medicine, statistical literacy is as crucial as clinical skills.
 
 ::::
 
+## Worked example: length of hospital stay
+
+Ten patients, days in hospital: 2, 3, 4, 4, 4, 5, 5, 6, 7, 30
+
+![](images/los_example.png){fig-alt="Histogram of the ten lengths of stay with the mean at 7.0 and the median at 4.5 days, next to a box plot that shows 30 days as an outlier." fig-align="center" height="380"}
+
+## Worked example: what the outlier does {.smaller}
+
+| | Mean | Median | Mode | Range | SD |
+|---|---|---|---|---|---|
+| All 10 patients | 7.0 | 4.5 | 4 | 28 | 8.2 |
+| Without the 30-day stay (9 patients) | 4.4 | 4.0 | 4 | 5 | 1.5 |
+
+::: {.callout-note appearance="simple"}
+One long stay moves the mean, the range and the SD a lot. The median barely moves.
+:::
+
+::: {.callout-tip appearance="simple"}
+For skewed data like length of stay, report the median (IQR).
+:::
+
 ## Measures of dispersion
 
 :::: {.columns}
@@ -261,11 +285,12 @@ In modern medicine, statistical literacy is as crucial as clinical skills.
 **Cons:** uses only two values; sensitive to outliers
 :::
 
-## The variance
+## The variance {.smaller}
 
 - Measures the average squared deviation from the mean
+- Population: divide by N. [Sample: divide by n - 1.]{.important}
 
-$$\sigma^2 = \frac{\sum_{i=1}^{N}(x_i - \bar{x})^2}{N}$$
+$$\sigma^2 = \frac{\sum_{i=1}^{N}(x_i - \mu)^2}{N} \qquad\qquad s^2 = \frac{\sum_{i=1}^{n}(x_i - \bar{x})^2}{n-1}$$
 
 ::: {.callout-tip appearance="simple"}
 **Pros:** uses all data points; basis for many statistical tests
@@ -273,6 +298,10 @@ $$\sigma^2 = \frac{\sum_{i=1}^{N}(x_i - \bar{x})^2}{N}$$
 
 ::: {.callout-warning appearance="simple"}
 **Cons:** units are squared (for example mg²/dL²), which can be hard to interpret
+:::
+
+::: {.callout-note appearance="simple"}
+In research we nearly always have a sample, so software reports the n - 1 version.
 :::
 
 ## The standard deviation
@@ -300,6 +329,73 @@ $$\sigma^2 = \frac{\sum_{i=1}^{N}(x_i - \bar{x})^2}{N}$$
 ## Interquartile range
 
 ![](images/iqr.png){fig-alt="Bell curve divided into four quartiles of 25% each. The interquartile range spans the two middle quartiles." fig-align="center"}
+
+## Reading a box plot
+
+![](images/other/boxplot_vs_pdf.png){fig-alt="A box plot aligned with two normal curves. The box spans the interquartile range with the median inside; whiskers reach 1.5 times the IQR; the box holds 50% of values." fig-align="center" height="430"}
+
+<small>Image: Jhguch, CC BY-SA 2.5, via Wikimedia Commons</small>
+
+## Shape of a distribution
+
+![](images/other/skew_diagrams.png){fig-alt="Two curves. Negative skew has a long tail to the left; positive skew has a long tail to the right." fig-align="center"}
+
+- Symmetric: mean and median are close
+- Skewed: the mean is pulled toward the long tail
+
+<small>Image: Rodolfo Hermans (Godot), CC BY-SA 3.0, via Wikimedia Commons</small>
+
+## What to report
+
+:::: {.columns}
+
+::: {.column width="50%"}
+::: {.callout-tip appearance="simple"}
+**Roughly symmetric (bell-shaped)**
+
+Mean (SD)
+:::
+:::
+
+::: {.column width="50%"}
+::: {.callout-tip appearance="simple"}
+**Skewed, or has outliers, or ordinal**
+
+Median (IQR)
+:::
+:::
+
+::::
+
+Typical skewed variables: length of stay, income, viral load, costs.
+
+Report categorical variables as n (%).
+
+## Summary numbers can hide the story
+
+![](images/horst/summary_statistics.jpg){fig-alt="Two cartoon test tubes. Are your summary statistics hiding something interesting? One tube holds a grey mass; the other shows coloured balls separated into layers." fig-align="center" height="430"}
+
+<small>Artwork by @allison_horst (CC BY 4.0)</small>
+
+## Always plot your data
+
+:::: {.columns}
+
+::: {.column width="50%"}
+![](images/other/anscombe.png){fig-alt="Anscombe's quartet: four scatter plots with the same fitted line but very different patterns." fig-align="center" height="320"}
+
+<small>Image: Schutz, CC BY-SA 3.0, via Wikimedia Commons</small>
+:::
+
+::: {.column width="50%"}
+![](images/horst/data_shark.jpg){fig-alt="Scatter plot of points that form the outline of a shark." fig-align="center" height="260"}
+
+<small>Artwork by @allison_horst (CC BY 4.0)</small>
+:::
+
+::::
+
+Anscombe's four datasets share the same mean, SD and regression line.
 
 ## Visualisation of data: why?
 
@@ -354,6 +450,51 @@ Allows researchers to:
 - Estimate population parameters
 - Make decisions based on data
 
+## Probability in one slide
+
+:::: {.columns}
+
+::: {.column width="50%"}
+- Probability runs from 0 (impossible) to 1 (certain)
+- Independent events: P(A and B) = P(A) × P(B)
+- Mutually exclusive events: P(A or B) = P(A) + P(B)
+- Conditional: P(A | B) is the probability of A given that B has happened
+:::
+
+::: {.column width="50%"}
+::: {.callout-note appearance="simple"}
+**Example.** If 1 in 10 adults has hypertension, P = 0.10. For two unrelated adults, P(both) = 0.10 × 0.10 = 0.01.
+:::
+
+::: {.callout-note appearance="simple"}
+P(positive test | disease) is sensitivity. P(disease | positive test) is the positive predictive value. They are not the same.
+:::
+:::
+
+::::
+
+## Different samples give different answers
+
+Each sample gives a slightly different mean. This is [sampling variation]{.important}.
+
+The spread of sample means is the [standard error (SE)]{.important}:
+
+$$SE = \frac{s}{\sqrt{n}}$$
+
+::: {.callout-warning appearance="simple"}
+**SD vs SE.** SD describes the spread of individual values. SE describes the precision of the mean. A larger sample shrinks the SE, not the SD.
+:::
+
+## The central limit theorem
+
+![](images/sampling_distribution.png){fig-alt="Four histograms. The population is skewed. Means of 5 values are slightly skewed with a standard error of 2.2, means of 30 are nearly bell-shaped with a standard error of 0.91, and means of 200 are bell-shaped and narrow with a standard error of 0.36." fig-align="center"}
+
+Sample means become bell-shaped and narrower as n grows, even when the population is skewed.
+
+::: {.notes}
+Simulated teaching figure, seed 2026. Code: scripts/make_figures.py.
+:::
+
 ## Probability distributions {.smaller}
 
 :::: {.columns}
@@ -376,17 +517,55 @@ Allows researchers to:
 
 ![](images/standard_normal.webp){fig-alt="Hand-drawn standard normal curve with the caption: I'm not just normal. I'm the most normal kind of normal." fig-align="center" height="480"}
 
+## The 68-95-99.7 rule
+
+![](images/other/standard_deviation_diagram.png){fig-alt="Normal curve with 68.2% of values within 1 SD of the mean, 95.4% within 2 SD and 99.7% within 3 SD." fig-align="center" height="400"}
+
+About 95% of values lie within 2 SD of the mean.
+
+<small>Image: M. W. Toews, CC BY 2.5, via Wikimedia Commons</small>
+
 ## Non-normal distribution
 
-![](images/non_normal.png){fig-alt="Two overlapping, skewed and bimodal distributions drawn as cartoon characters." fig-align="center" height="480"}
+![](images/non_normal.png){fig-alt="Two overlapping, skewed and bimodal distributions drawn as cartoon characters." fig-align="center" height="440"}
+
+<small>Artwork by @allison_horst (CC BY 4.0)</small>
 
 ## Binomial distribution (binary outcomes)
 
-![](images/binomial_galton.gif){fig-alt="Animation of a Galton board: balls fall through pegs and pile up in a bell-shaped binomial pattern." fig-align="center" height="480"}
+:::: {.columns}
+
+::: {.column width="50%"}
+![](images/binomial_galton.gif){fig-alt="Animation of a Galton board: balls fall through pegs and pile up in a bell-shaped binomial pattern." fig-align="center" height="210"}
+:::
+
+::: {.column width="50%"}
+![](images/other/binomial_pmf.png){fig-alt="Binomial probabilities for three settings: p 0.5 with n 20, p 0.7 with n 20, and p 0.5 with n 40." fig-align="center" height="210"}
+
+<small>Image: Tayste, public domain, via Wikimedia Commons</small>
+:::
+
+::::
+
+Each person has one of two outcomes. Example: how many of 20 patients respond if each has a 70% chance?
 
 ## t-distribution
 
-![](images/t_distribution.gif){fig-alt="Curves of the standard normal and t-distributions with 13 and 5 degrees of freedom. Lower degrees of freedom give heavier tails." fig-align="center"}
+:::: {.columns}
+
+::: {.column width="50%"}
+![](images/other/student_t_pdf.png){fig-alt="Student t density curves for 1, 2 and 5 degrees of freedom and infinity. Fewer degrees of freedom give heavier tails." fig-align="center"}
+
+<small>Image: Skbkekas, CC BY 3.0, via Wikimedia Commons</small>
+:::
+
+::: {.column width="50%"}
+- Used when we estimate the SD from a small sample
+- Heavier tails than the normal curve
+- With more degrees of freedom (larger n), it becomes the normal curve
+:::
+
+::::
 
 ## Confidence intervals {.smaller}
 
@@ -407,31 +586,46 @@ Allows researchers to:
 
 ::::
 
-## Hypothesis testing
+## What a 95% CI means
 
-![](images/hypothesis_testing_steps.png){fig-alt="Five steps of hypothesis testing: formulating hypotheses, determining confidence and significance levels, selecting a statistical test, applying the statistical test, analyzing the outputs." fig-align="center"}
-
-## Choosing a statistical test
-
-![](images/test_selection.jpg){fig-alt="Flowchart for choosing a statistical test by type of data, type of question, number of groups and whether parametric assumptions are met." fig-align="center"}
-
-## Tools for data analysis
-
-:::: {.columns}
-
-::: {.column width="50%"}
-- Excel
-- SPSS
-- STATA
+::: {.callout-note appearance="simple"}
+If we repeated the study many times, about 95% of the intervals we calculate would contain the true value.
 :::
 
-::: {.column width="50%"}
-- Jamovi
-- Tableau
-- R / Python / Julia
-:::
+- A [wider]{.important} CI means less precision: small n, or a large SD
+- A [narrower]{.important} CI means more precision: larger n
+- The CI shows the size of the effect and its uncertainty. A p-value shows neither.
 
-::::
+## Check your understanding {.smaller}
+
+1. Length of stay is strongly skewed. Which summary do you report? [Median (IQR)]{.fragment}
+2. You want to describe how much patients' ages vary. SD or SE? [SD]{.fragment}
+3. Haemoglobin in g/dL: which level of measurement? [Ratio]{.fragment}
+4. You make the sample 4 times larger. What happens to the SE of the mean? [It halves]{.fragment}
+
+## Take-home points {.smaller}
+
+- Know the variable type first. It decides the summary, the chart and, later, the test
+- Bell-shaped data: mean (SD). Skewed data or outliers: median (IQR)
+- Always plot your data. Summary numbers can hide the story
+- SD describes the data. SE describes the precision of the mean
+- A larger sample narrows the SE and the CI. It does not change the SD
+- A 95% CI shows the size of an effect and its uncertainty
+
+## Next: Part 2
+
+Part 2: Choosing tests and reading results.
+
+<https://drarunmitra.github.io/intro-statistics-part2-tests-and-results/>
+
+- Hypothesis testing, p-values, type I and II errors
+- Which test: numerical or categorical outcome, independent or repeated, parametric or not
+- Reading odds ratios, risk ratios, hazard ratios, confidence intervals and p-values in journal articles
+
+## References and credits {.smaller}
+
+- Chernick MR, Friis RH. *Introductory Biostatistics for the Health Sciences*
+- Illustrations: Allison Horst (CC BY 4.0); Wikimedia Commons files by Jhguch, Rodolfo Hermans, Schutz, M. W. Toews, Tayste, Skbkekas (licences as shown on each slide)
 
 ## Questions? {.center}
 
