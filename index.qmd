@@ -1,0 +1,440 @@
+---
+title: "Introductory Statistics for Health Sciences"
+author: "Dr. Arun Mitra Peddireddy"
+institute: "Department of Community & Family Medicine, AIIMS Bibinagar"
+date: today
+format:
+  revealjs:
+    slide-number: true
+    logo: aiims_bibinagar_logo.png
+    css: style.css
+    embed-resources: true
+---
+
+## Statistics?
+
+![](images/meme_statistics.jpg){fig-alt="Reaction meme: a woman with the caption 'Statistics?! Ain't nobody got time for that'." fig-align="center" height="480"}
+
+## Goal for today
+
+:::: {.columns}
+
+::: {.column width="33%"}
+**Basic concepts**
+
+- What is statistics?
+- Why is it important in health sciences?
+- Types of data and levels of measurement
+:::
+
+::: {.column width="33%"}
+**Descriptive statistics**
+
+- Measures of central tendency
+- Measures of dispersion
+- Visual representation of data
+:::
+
+::: {.column width="33%"}
+**Inferential statistics**
+
+- Basic probability and distributions
+- Hypothesis testing in medical research
+:::
+
+::::
+
+## Suggested order of study
+
+:::: {.columns}
+
+::: {.column width="25%"}
+![](images/book_cover.png){fig-alt="Cover of Introductory Biostatistics for the Health Sciences by Chernick and Friis." fig-align="center" height="400"}
+:::
+
+::: {.column width="75%"}
+![](images/course_order.png){fig-alt="Suggested chapter orders for teaching Introductory Biostatistics for the Health Sciences." fig-align="center" height="400"}
+:::
+
+::::
+
+Source: Chernick MR, Friis RH. *Introductory Biostatistics for the Health Sciences*.
+
+## History of biostatistics
+
+:::: {.columns}
+
+::: {.column width="45%"}
+![](images/history_paper.png){fig-alt="First page of a paper titled History of biostatistics." fig-align="center" height="520"}
+:::
+
+::: {.column width="55%"}
+![](images/golden_age.png){fig-alt="Timeline titled The Golden Age of Biostatistics, 1900 to 1950, listing tests and concepts with their authors." fig-align="center" height="520"}
+:::
+
+::::
+
+## What is statistics?
+
+Statistics is the science of [collecting, analyzing, interpreting, and presenting data]{.important}.
+
+In health sciences, statistics helps us to:
+
+- Summarize complex information
+- Make inferences about populations from samples
+- Test hypotheses about treatments, risk factors, and outcomes
+- Assess the reliability and validity of research findings
+
+## Why should you care about statistics? {.smaller}
+
+As a medical postgraduate student or researcher, you need statistics to:
+
+- [Interpret research:]{.important} critically evaluate published literature
+- [Design studies:]{.important} plan experiments and surveys for your own research
+- [Analyze data:]{.important} extract meaningful insights from your collected data
+- [Make decisions:]{.important} use evidence-based practice in clinical settings
+- [Communicate findings:]{.important} present your results clearly and convincingly
+- [Win funding:]{.important} write competitive grant proposals
+- [Stay current:]{.important} keep up with evolving medical knowledge
+
+::: {.callout-note appearance="simple"}
+In modern medicine, statistical literacy is as crucial as clinical skills.
+:::
+
+## Types of data
+
+:::: {.columns}
+
+::: {.column width="50%"}
+- Analogue vs digital
+- Structured vs unstructured
+- Qualitative vs quantitative
+- Dataset and variables
+- Independent vs dependent variables
+- Sources of data in the health sector
+:::
+
+::: {.column width="50%"}
+![](images/data_wordcloud.png){fig-alt="Word cloud with the word data in the centre, surrounded by words such as clinical, patient, medicine, systems and information." fig-align="center"}
+:::
+
+::::
+
+## Qualitative and quantitative data
+
+![](images/types_of_data.png){fig-alt="Tree diagram. Types of data splits into qualitative data (nominal, ordinal) and quantitative data (discrete, continuous)." fig-align="center"}
+
+## Levels of measurement
+
+:::: {.columns}
+
+::: {.column width="35%"}
+- Nominal scale
+- Ordinal scale
+- Interval scale
+- Ratio scale
+:::
+
+::: {.column width="65%"}
+![](images/levels_of_measurement.png){fig-alt="Staircase from nominal (named variables) to ordinal (named and ordered) to interval (named, ordered, proportionate intervals) to ratio (all of these plus an absolute zero)." fig-align="center"}
+:::
+
+::::
+
+## Measures of central tendency {.smaller}
+
+:::: {.columns}
+
+::: {.column width="50%"}
+- A single value that describes the center or middle of a dataset
+- Helps summarize and represent an entire distribution
+- Three main measures:
+  - Mean
+  - Median
+  - Mode
+:::
+
+::: {.column width="50%"}
+![](images/mean_median_mode.jpg){fig-alt="Three curves showing the positions of mean, median and mode in a symmetric distribution and in two skewed distributions." fig-align="center" height="300"}
+:::
+
+::::
+
+## The mean
+
+:::: {.columns}
+
+::: {.column width="50%"}
+- Also known as the arithmetic average
+- Sum of all values divided by the number of values
+
+::: {.callout-tip appearance="simple"}
+**Pros:** uses all data points; suitable for further statistical analyses
+:::
+
+::: {.callout-warning appearance="simple"}
+**Cons:** sensitive to extreme values (outliers)
+:::
+:::
+
+::: {.column width="50%"}
+![](images/means_plot.png){fig-alt="Line plot comparing different types of mean (maximum, arithmetic, geometric, harmonic, minimum) for the values 1 and x." fig-align="center"}
+:::
+
+::::
+
+## The median
+
+:::: {.columns}
+
+::: {.column width="50%"}
+- The middle value when data are arranged in order
+
+::: {.callout-tip appearance="simple"}
+**Pros:** not affected by extreme values; good for skewed distributions
+:::
+
+::: {.callout-warning appearance="simple"}
+**Cons:** ignores the actual values of most data points
+:::
+:::
+
+::: {.column width="50%"}
+![](images/median_bars.png){fig-alt="Ordered bars with the middle bar highlighted as the median: 50% of values below and 50% above." fig-align="center"}
+:::
+
+::::
+
+## The mode
+
+:::: {.columns}
+
+::: {.column width="50%"}
+- The value that appears most frequently in a dataset
+- A dataset can have one mode, multiple modes, or no mode
+
+::: {.callout-tip appearance="simple"}
+**Pros:** the only measure for nominal data; useful for categorical variables
+:::
+
+::: {.callout-warning appearance="simple"}
+**Cons:** not always representative; not suitable for continuous data
+:::
+:::
+
+::: {.column width="50%"}
+![](images/bimodal.png){fig-alt="Histogram of grade distribution with two peaks, one near 30 and one near 70." fig-align="center"}
+:::
+
+::::
+
+## Measures of dispersion
+
+:::: {.columns}
+
+::: {.column width="50%"}
+- Describe how spread out the values in a dataset are
+- Help summarize the variability of a distribution
+- Three main measures:
+  - Range
+  - Variance
+  - Standard deviation
+:::
+
+::: {.column width="50%"}
+![](images/spread_curves.png){fig-alt="Three bell curves with the same centre and different spread: A is narrow, B is medium, C is wide." fig-align="center"}
+:::
+
+::::
+
+## The range
+
+- The difference between the largest and smallest values in a dataset
+
+![](images/range.png){fig-alt="Row of values from 22 to 40. Range equals largest value minus smallest value, which is 40 minus 22, or 18." fig-align="center"}
+
+::: {.callout-tip appearance="simple"}
+**Pros:** easy to calculate and understand
+:::
+
+::: {.callout-warning appearance="simple"}
+**Cons:** uses only two values; sensitive to outliers
+:::
+
+## The variance
+
+- Measures the average squared deviation from the mean
+
+$$\sigma^2 = \frac{\sum_{i=1}^{N}(x_i - \bar{x})^2}{N}$$
+
+::: {.callout-tip appearance="simple"}
+**Pros:** uses all data points; basis for many statistical tests
+:::
+
+::: {.callout-warning appearance="simple"}
+**Cons:** units are squared (for example mg²/dL²), which can be hard to interpret
+:::
+
+## The standard deviation
+
+:::: {.columns}
+
+::: {.column width="50%"}
+- The square root of the variance
+
+::: {.callout-tip appearance="simple"}
+**Pros:** in the same units as the original data; widely used in statistics
+:::
+
+::: {.callout-warning appearance="simple"}
+**Cons:** can be influenced by outliers
+:::
+:::
+
+::: {.column width="50%"}
+![](images/sd_normal.png){fig-alt="Normal curve showing that 68.26% of values lie within 1 standard deviation of the mean, 95.44% within 2, and 99.72% within 3." fig-align="center" height="480"}
+:::
+
+::::
+
+## Interquartile range
+
+![](images/iqr.png){fig-alt="Bell curve divided into four quartiles of 25% each. The interquartile range spans the two middle quartiles." fig-align="center"}
+
+## Visualisation of data: why?
+
+- Summarize complex information quickly
+- Identify patterns, trends, and outliers
+- Compare groups or variables effectively
+- Communicate findings clearly to audiences
+- Support decision-making in clinical practice
+
+## Types of data visualization
+
+:::: {.columns}
+
+::: {.column width="33%"}
+**Categorical data**
+
+- Bar charts
+- Pie charts
+- Dot plots
+:::
+
+::: {.column width="33%"}
+**Continuous data**
+
+- Histograms
+- Box plots (box-and-whisker plots)
+- Scatter plots
+:::
+
+::: {.column width="33%"}
+**Time series data**
+
+- Line graphs
+:::
+
+::::
+
+## Visualisation of data: open resources
+
+- Modern Data Visualization with R: <https://rkabacoff.github.io/datavis/>
+- Data Visualization, R for Data Science: <https://r4ds.hadley.nz/data-visualize.html#visualizing-distributions>
+
+## What is inferential statistics? {.smaller}
+
+[Purpose:]{.important} make predictions or inferences about a population based on a sample.
+
+![](images/population_sample.png){fig-alt="Diagram of a population and a sample. A sampling method leads from the population to the sample, and inference leads from the sample back to the population." fig-align="center" height="230"}
+
+Allows researchers to:
+
+- Test hypotheses
+- Estimate population parameters
+- Make decisions based on data
+
+## Probability distributions {.smaller}
+
+:::: {.columns}
+
+::: {.column width="40%"}
+- Describe the likelihood of different outcomes
+- Common distributions in medical research:
+  - Normal distribution (continuous data)
+  - Binomial distribution (binary outcomes)
+  - t-distribution (small samples)
+:::
+
+::: {.column width="60%"}
+![](images/distributions_grid.png){fig-alt="Grid of histograms for continuous and discrete distributions: uniform, normal, standard normal, gamma, exponential, beta, binomial, Poisson and Bernoulli." fig-align="center"}
+:::
+
+::::
+
+## Normal distribution
+
+![](images/standard_normal.webp){fig-alt="Hand-drawn standard normal curve with the caption: I'm not just normal. I'm the most normal kind of normal." fig-align="center" height="480"}
+
+## Non-normal distribution
+
+![](images/non_normal.png){fig-alt="Two overlapping, skewed and bimodal distributions drawn as cartoon characters." fig-align="center" height="480"}
+
+## Binomial distribution (binary outcomes)
+
+![](images/binomial_galton.gif){fig-alt="Animation of a Galton board: balls fall through pegs and pile up in a bell-shaped binomial pattern." fig-align="center" height="480"}
+
+## t-distribution
+
+![](images/t_distribution.gif){fig-alt="Curves of the standard normal and t-distributions with 13 and 5 degrees of freedom. Lower degrees of freedom give heavier tails." fig-align="center"}
+
+## Confidence intervals {.smaller}
+
+:::: {.columns}
+
+::: {.column width="50%"}
+- A range of values likely to contain the true population parameter
+- Example: 'The mean reduction in blood pressure is 10 mmHg (95% CI: 8 to 12 mmHg).'
+
+::: {.callout-note appearance="simple"}
+**Interpretation:** we are 95% confident that the true population mean reduction lies between 8 and 12 mmHg.
+:::
+:::
+
+::: {.column width="50%"}
+![](images/confidence_interval.jpg){fig-alt="Normal curve with the central 95% shaded as the confidence interval and 2.5% in each tail marked as significance level." fig-align="center"}
+:::
+
+::::
+
+## Hypothesis testing
+
+![](images/hypothesis_testing_steps.png){fig-alt="Five steps of hypothesis testing: formulating hypotheses, determining confidence and significance levels, selecting a statistical test, applying the statistical test, analyzing the outputs." fig-align="center"}
+
+## Choosing a statistical test
+
+![](images/test_selection.jpg){fig-alt="Flowchart for choosing a statistical test by type of data, type of question, number of groups and whether parametric assumptions are met." fig-align="center"}
+
+## Tools for data analysis
+
+:::: {.columns}
+
+::: {.column width="50%"}
+- Excel
+- SPSS
+- STATA
+:::
+
+::: {.column width="50%"}
+- Jamovi
+- Tableau
+- R / Python / Julia
+:::
+
+::::
+
+## Questions? {.center}
+
+::: {.center}
+Thank you
+:::
